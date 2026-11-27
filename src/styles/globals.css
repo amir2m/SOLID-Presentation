@@ -1,0 +1,188 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Design tokens
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Vazirmatn Variable', 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* surfaces: deep navy, stepped */
+  --color-ink-950: #070b16;
+  --color-ink-900: #0a0f1d;
+  --color-ink-850: #0d1324;
+  --color-ink-800: #111829;
+  --color-ink-750: #151d31;
+  --color-ink-700: #1a2339;
+  --color-ink-600: #222c45;
+  --color-ink-500: #2c3753;
+
+  /* text */
+  --color-fg: #e7ecf6;
+  --color-fg-soft: #c3cbdc;
+  --color-muted: #94a0b8;
+  --color-faint: #66718b;
+
+  /* meaning */
+  --color-cyan: #5cc8ff;
+  --color-cyan-soft: #a9e2ff;
+  --color-violet: #a99bff;
+  --color-violet-soft: #d2caff;
+  --color-amber: #f4b250;
+  --color-amber-soft: #ffd79a;
+  --color-red: #f47a7a;
+  --color-red-soft: #ffb4b4;
+  --color-green: #4fd69c;
+  --color-green-soft: #a6f0cd;
+
+  --radius-card: 14px;
+
+  --ease-travel: cubic-bezier(0.45, 0, 0.1, 1);
+  --ease-arrive: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink-900);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-fg);
+    background: var(--color-ink-900);
+    font-size: 16px;
+    line-height: 1.9;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss01';
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-cyan) 35%, transparent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
+    /* show => and != exactly as typed; ligatures confuse beginners */
+    font-variant-ligatures: none;
+    font-feature-settings: 'liga' 0, 'calt' 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Inline pieces
+   ------------------------------------------------------------------ */
+@layer components {
+  /* An English identifier inside Persian prose. Always isolated LTR. */
+  .ident {
+    unicode-bidi: isolate;
+    direction: ltr;
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    padding: 0.08em 0.38em;
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--color-cyan) 10%, var(--color-ink-700));
+    color: var(--color-cyan-soft);
+    border: 1px solid color-mix(in oklab, var(--color-cyan) 18%, transparent);
+    white-space: nowrap;
+  }
+
+  /* An English word that is not code (a term, an acronym). */
+  .en {
+    unicode-bidi: isolate;
+    direction: ltr;
+    font-family: var(--font-sans);
+  }
+
+  .term {
+    unicode-bidi: isolate;
+    text-decoration: underline dotted color-mix(in oklab, var(--color-violet) 70%, transparent);
+    text-underline-offset: 0.35em;
+    text-decoration-thickness: 1.5px;
+    cursor: help;
+  }
+
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.9em;
+    height: 1.9em;
+    padding: 0 0.45em;
+    border-radius: 6px;
+    background: var(--color-ink-700);
+    border: 1px solid var(--color-ink-500);
+    border-bottom-width: 2px;
+    color: var(--color-fg-soft);
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-fg) 9%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-500) transparent;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion: honoured both from the OS and from the in-app setting.
+   Motion for React handles its own animations through MotionConfig.
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) *,
+  html:not([data-motion='full']) *::before,
+  html:not([data-motion='full']) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Monospace text anywhere (code panels, diagram labels): no programming ligatures */
+.font-mono {
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}

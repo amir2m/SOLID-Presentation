@@ -1,0 +1,10 @@
+{
+  "before": {
+    "js": "Printing report.pdf\nError: BasicPrinter cannot scan",
+    "cs": "Printing report.pdf\nUnhandled exception. System.NotSupportedException: BasicPrinter cannot scan"
+  },
+  "after": {
+    "js": "Printing report.pdf\nPrinting report.pdf\nScanning contract.pdf",
+    "cs": "Printing report.pdf\nPrinting report.pdf\nScanning contract.pdf"
+  }
+}

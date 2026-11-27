@@ -1,0 +1,10 @@
+{
+  "before": {
+    "js": "Order 1001 placed\nEmail: Your order 1001 is confirmed",
+    "cs": "Order 1001 placed\nEmail: Your order 1001 is confirmed"
+  },
+  "after": {
+    "js": "Order 1001 placed\nEmail: Your order 1001 is confirmed\nOrder 1002 placed\nSMS: Your order 1002 is confirmed",
+    "cs": "Order 1001 placed\nEmail: Your order 1001 is confirmed\nOrder 1002 placed\nSMS: Your order 1002 is confirmed"
+  }
+}

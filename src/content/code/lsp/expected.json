@@ -1,0 +1,10 @@
+{
+  "before": {
+    "js": "Sparrow is flying\nError: Penguins can't fly!",
+    "cs": "Sparrow is flying\nUnhandled exception. System.InvalidOperationException: Penguins can't fly!"
+  },
+  "after": {
+    "js": "Sparrow is eating\nPenguin is eating\nSparrow is flying\nPenguin is swimming",
+    "cs": "Sparrow is eating\nPenguin is eating\nSparrow is flying\nPenguin is swimming"
+  }
+}

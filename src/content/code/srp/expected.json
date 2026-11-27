@@ -1,0 +1,10 @@
+{
+  "before": {
+    "js": "Total: 300\nSaved invoice (300) to database\nEmail sent to sara@example.com",
+    "cs": "Total: 300\nSaved invoice (300) to database\nEmail sent to sara@example.com"
+  },
+  "after": {
+    "js": "Total: 300\nSaved invoice (300) to database\nEmail sent to sara@example.com",
+    "cs": "Total: 300\nSaved invoice (300) to database\nEmail sent to sara@example.com"
+  }
+}
