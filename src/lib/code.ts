@@ -1,10 +1,10 @@
 /**
- * Code lines may end with a marker comment such as `// «2»` or `// «1,3»`.
+ * Code lines may end with a marker comment such as `// «2»`, `// «1,3»`, or `# «2»`.
  * The marker links the line to the Persian notes beside the code, and keeps
  * the example files runnable as they are. Markers are stripped before the
  * code is shown, highlighted or copied.
  */
-const MARKER = /\s*\/\/\s*«([\d,]+)»\s*$/
+const MARKER = /\s*(?:\/\/|#)\s*«([\d,]+)»\s*$/
 
 export interface ParsedLine {
   text: string

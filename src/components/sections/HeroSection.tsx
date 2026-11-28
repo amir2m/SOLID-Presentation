@@ -127,7 +127,7 @@ export function HeroSection({ onStart, onPresent }: { onStart?: () => void; onPr
           </li>
           <li className="flex items-center gap-1.5">
             <Code className="size-4 text-cyan" aria-hidden />
-            مثال ها به <bdi className="en">JavaScript</bdi> و <bdi className="en">C#</bdi>
+            مثال ها به <bdi className="en">JavaScript</bdi>، <bdi className="en">C#</bdi> و <bdi className="en">Python</bdi>
           </li>
         </motion.ul>
 

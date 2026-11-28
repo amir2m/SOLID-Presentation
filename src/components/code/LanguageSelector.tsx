@@ -1,14 +1,17 @@
 import { motion } from 'motion/react'
-import { useId } from 'react'
+import { useId, useRef } from 'react'
 import type { Lang } from '../../types'
 
 const LANGS: { id: Lang; label: string; dot: string }[] = [
   { id: 'js', label: 'JavaScript', dot: '#f7df1e' },
   { id: 'cs', label: 'C#', dot: '#a179dc' },
+  { id: 'py', label: 'Python', dot: '#3776ab' },
 ]
 
 export function LanguageSelector({ value, onChange }: { value: Lang; onChange: (lang: Lang) => void }) {
   const group = useId()
+  const buttonRefs = useRef<(HTMLButtonElement | null)[]>([])
+
   return (
     <div
       role="radiogroup"
@@ -16,11 +19,14 @@ export function LanguageSelector({ value, onChange }: { value: Lang; onChange: (
       dir="ltr"
       className="relative flex items-center rounded-lg border border-ink-500/80 bg-ink-850 p-0.5"
     >
-      {LANGS.map((lang) => {
+      {LANGS.map((lang, index) => {
         const active = lang.id === value
         return (
           <button
             key={lang.id}
+            ref={(el) => {
+              buttonRefs.current[index] = el
+            }}
             type="button"
             role="radio"
             aria-checked={active}
@@ -29,7 +35,10 @@ export function LanguageSelector({ value, onChange }: { value: Lang; onChange: (
               if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
                 e.preventDefault()
                 e.stopPropagation()
-                onChange(lang.id === 'js' ? 'cs' : 'js')
+                const step = e.key === 'ArrowRight' ? 1 : -1
+                const nextIndex = (index + step + LANGS.length) % LANGS.length
+                onChange(LANGS[nextIndex].id)
+                buttonRefs.current[nextIndex]?.focus()
               }
             }}
             className={`relative z-10 flex h-7 items-center gap-1.5 rounded-md px-2.5 font-mono text-[12.5px] transition-colors ${

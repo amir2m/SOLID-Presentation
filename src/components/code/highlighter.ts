@@ -3,7 +3,7 @@ import type { HighlighterCore, ThemeRegistrationRaw, ThemedToken } from 'shiki/c
 import type { Lang } from '../../types'
 
 /*
- * Fine-grained Shiki setup: only two grammars, one custom theme and the
+ * Fine-grained Shiki setup: three grammars, one custom theme and the
  * JavaScript regex engine (no WebAssembly). Loaded once, lazily.
  */
 
@@ -14,33 +14,34 @@ const theme: ThemeRegistrationRaw = {
     { settings: { foreground: '#d6dcea', background: '#0b1122' } },
     { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#6c7896', fontStyle: 'italic' } },
     { scope: ['keyword', 'storage', 'storage.type', 'storage.modifier', 'keyword.operator.new', 'keyword.control'], settings: { foreground: '#c4b5ff' } },
-    { scope: ['entity.name.type', 'entity.name.class', 'support.class', 'entity.other.inherited-class', 'entity.name.type.class', 'entity.name.type.interface', 'storage.type.cs'], settings: { foreground: '#7fd6ff' } },
+    { scope: ['entity.name.type', 'entity.name.class', 'support.class', 'support.type', 'entity.other.inherited-class', 'entity.name.type.class', 'entity.name.type.interface', 'storage.type.cs'], settings: { foreground: '#7fd6ff' } },
     { scope: ['entity.name.function', 'support.function', 'meta.function-call entity.name.function', 'entity.name.function.member'], settings: { foreground: '#ffd48a' } },
     { scope: ['string', 'string.quoted', 'string.template', 'punctuation.definition.string'], settings: { foreground: '#8ee0b4' } },
     { scope: ['constant.numeric', 'constant.language', 'constant.language.boolean'], settings: { foreground: '#ffab85' } },
     { scope: ['variable.parameter', 'entity.name.variable.parameter'], settings: { foreground: '#f2c8ff' } },
-    { scope: ['variable.language.this', 'variable.language'], settings: { foreground: '#ff9fb3' } },
+    { scope: ['variable.language.this', 'variable.language', 'variable.language.special.self', 'variable.parameter.function.language.special.self'], settings: { foreground: '#ff9fb3' } },
     { scope: ['punctuation', 'meta.brace', 'keyword.operator'], settings: { foreground: '#9aa6c2' } },
     { scope: ['variable.other.property', 'variable.other.object.property', 'entity.name.variable.property'], settings: { foreground: '#d6dcea' } },
-    { scope: ['punctuation.definition.template-expression', 'punctuation.section.embedded'], settings: { foreground: '#c4b5ff' } },
+    { scope: ['punctuation.definition.template-expression', 'punctuation.section.embedded', 'punctuation.definition.interpolation'], settings: { foreground: '#c4b5ff' } },
   ],
 }
 
-const SHIKI_LANG: Record<Lang, string> = { js: 'javascript', cs: 'csharp' }
+const SHIKI_LANG: Record<Lang, string> = { js: 'javascript', cs: 'csharp', py: 'python' }
 
 let highlighterPromise: Promise<HighlighterCore> | null = null
 
 function loadHighlighter() {
   highlighterPromise ??= (async () => {
-    const [{ createHighlighterCore }, { createJavaScriptRegexEngine }, javascript, csharp] = await Promise.all([
+    const [{ createHighlighterCore }, { createJavaScriptRegexEngine }, javascript, csharp, python] = await Promise.all([
       import('shiki/core'),
       import('shiki/engine/javascript'),
       import('shiki/langs/javascript.mjs'),
       import('shiki/langs/csharp.mjs'),
+      import('shiki/langs/python.mjs'),
     ])
     return createHighlighterCore({
       themes: [theme],
-      langs: [javascript.default, csharp.default],
+      langs: [javascript.default, csharp.default, python.default],
       engine: createJavaScriptRegexEngine(),
     })
   })()

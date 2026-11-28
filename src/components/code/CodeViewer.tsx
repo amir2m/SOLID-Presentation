@@ -221,7 +221,7 @@ function CodeLines({ example, lang, state, activeNote, notes, showDiff, bodyHeig
       style={{ height: bodyHeight, maxHeight: bodyHeight ? undefined : 560 }}
       tabIndex={0}
       role="region"
-      aria-label={`کد ${lang === 'js' ? 'JavaScript' : 'C#'}`}
+      aria-label={`کد ${lang === 'js' ? 'JavaScript' : lang === 'cs' ? 'C#' : 'Python'}`}
     >
       {hl.status === 'error' && (
         <p dir="rtl" className="px-4 pb-2 text-[12px] text-amber-soft">
@@ -341,7 +341,7 @@ function Output({ text, compact }: { text: string; compact?: boolean }) {
           className={`m-0 whitespace-pre-wrap font-mono ${compact ? 'text-[12px] leading-[19px]' : 'text-[12.5px] leading-5'}`}
         >
           {lines.map((line, i) => {
-            const isError = line.startsWith('Error:') || line.startsWith('Unhandled exception.')
+            const isError = /^(?:Error:|Unhandled exception\.|Traceback |[A-Z]\w*(?:Error|Exception):)/.test(line)
             return (
               <div key={i} className={`flex items-center gap-1.5 ${isError ? 'text-red-soft' : 'text-fg-soft'}`}>
                 {isError ? (

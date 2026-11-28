@@ -231,7 +231,7 @@ function SnippetBlock({ source, lang }: { source: string; lang: Lang }) {
   return (
     <div className="overflow-hidden rounded-xl border border-ink-600 bg-[#0b1122]">
       <div dir="ltr" className="flex items-center justify-between border-b border-ink-600 px-3 py-1.5 font-mono text-[11.5px] text-muted">
-        <span>{lang === 'js' ? 'JavaScript' : 'C#'}</span>
+        <span>{lang === 'js' ? 'JavaScript' : lang === 'cs' ? 'C#' : 'Python'}</span>
       </div>
       <pre dir="ltr" className="scroll-thin m-0 overflow-x-auto px-4 py-3 font-mono text-[13px] leading-[21px]">
         {lines.map((line, i) => (

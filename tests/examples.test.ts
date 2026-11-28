@@ -14,7 +14,7 @@ describe('JavaScript examples run and print the expected output', () => {
   for (const topic of topics) {
     const expected = JSON.parse(readFileSync(join(codeDir, topic, 'expected.json'), 'utf8')) as Record<
       string,
-      { js: string; cs: string }
+      { js: string; cs: string; py: string }
     >
     for (const state of Object.keys(expected)) {
       it(`${topic}/${state}.js`, () => {
@@ -34,12 +34,36 @@ describe('JavaScript examples run and print the expected output', () => {
   }
 })
 
+describe('Python examples run and print the expected output', () => {
+  for (const topic of topics) {
+    const expected = JSON.parse(readFileSync(join(codeDir, topic, 'expected.json'), 'utf8')) as Record<
+      string,
+      { js: string; cs: string; py: string }
+    >
+    for (const state of Object.keys(expected)) {
+      it(`${topic}/${state}.py`, () => {
+        const result = spawnSync('python3', [join(codeDir, topic, `${state}.py`)], { encoding: 'utf8' })
+        const lines = expected[state].py.split('\n')
+        const errorLine = lines.find((l) => /^[A-Z]\w*(?:Error|Exception):/.test(l))
+        const outLines = lines.filter((l) => !/^[A-Z]\w*(?:Error|Exception):/.test(l))
+        expect(result.stdout.replace(/\r/g, '').trim()).toBe(outLines.join('\n'))
+        if (errorLine) {
+          expect(result.status).not.toBe(0)
+          expect(result.stderr).toContain(errorLine)
+        } else {
+          expect(result.status).toBe(0)
+        }
+      })
+    }
+  }
+})
+
 describe('code markers and notes stay in sync', () => {
   for (const example of Object.values(codeExamples)) {
     const states = [example.before, example.after].filter((s) => s !== undefined)
     for (const state of states) {
       const noteIds = state.notes.map((n) => n.id).sort()
-      for (const lang of ['js', 'cs'] as const) {
+      for (const lang of ['js', 'cs', 'py'] as const) {
         it(`${example.id} ${lang}: every note has lines and every marker has a note`, () => {
           const used = new Set(parseCode(state.code[lang]).flatMap((l) => l.notes))
           expect([...used].sort()).toEqual(noteIds)
@@ -62,9 +86,13 @@ describe('line diff', () => {
   })
 
   it('strips markers but keeps ordinary comments', () => {
-    const [line] = parseCode('foo(); // note // «2,3»')
-    expect(line.text).toBe('foo(); // note')
-    expect(line.notes).toEqual([2, 3])
+    const [jsLine] = parseCode('foo(); // note // «2,3»')
+    expect(jsLine.text).toBe('foo(); // note')
+    expect(jsLine.notes).toEqual([2, 3])
+
+    const [pyLine] = parseCode('foo()  # note  # «2,3»')
+    expect(pyLine.text).toBe('foo()  # note')
+    expect(pyLine.notes).toEqual([2, 3])
   })
 })
 
@@ -98,13 +126,23 @@ describe('content', () => {
     }
   })
 
-  it('every principle has before and after code in both languages', () => {
+  it('every principle and combined example has complete code and output in all three languages', () => {
     for (const id of ['srp', 'ocp', 'lsp', 'isp', 'dip']) {
       const ex = codeExamples[id]
-      expect(ex.before?.code.js).toBeTruthy()
-      expect(ex.before?.code.cs).toBeTruthy()
-      expect(ex.after.code.js).toBeTruthy()
-      expect(ex.after.code.cs).toBeTruthy()
+      for (const lang of ['js', 'cs', 'py'] as const) {
+        expect(ex.fileName[lang]).toBeTruthy()
+        expect(ex.before?.code[lang]).toBeTruthy()
+        expect(ex.before?.output[lang]).toBeTruthy()
+        expect(ex.after.code[lang]).toBeTruthy()
+        expect(ex.after.output[lang]).toBeTruthy()
+      }
+    }
+
+    const combined = codeExamples.combined
+    for (const lang of ['js', 'cs', 'py'] as const) {
+      expect(combined.fileName[lang]).toBeTruthy()
+      expect(combined.after.code[lang]).toBeTruthy()
+      expect(combined.after.output[lang]).toBeTruthy()
     }
   })
 

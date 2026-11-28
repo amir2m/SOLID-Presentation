@@ -1,4 +1,4 @@
-export type Lang = 'js' | 'cs'
+export type Lang = 'js' | 'cs' | 'py'
 export type Mode = 'explore' | 'present' | 'presenter'
 export type Tone = 'problem' | 'good' | 'info' | 'contract'
 export type PrincipleId = 'srp' | 'ocp' | 'lsp' | 'isp' | 'dip'

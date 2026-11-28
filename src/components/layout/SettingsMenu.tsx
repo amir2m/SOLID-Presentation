@@ -78,6 +78,9 @@ export function SettingsMenu() {
               <Choice active={prefs.lang === 'cs'} onClick={() => setPrefs({ lang: 'cs' })}>
                 <bdi className="en">C#</bdi>
               </Choice>
+              <Choice active={prefs.lang === 'py'} onClick={() => setPrefs({ lang: 'py' })}>
+                <bdi className="en">Python</bdi>
+              </Choice>
             </Group>
             <button
               type="button"

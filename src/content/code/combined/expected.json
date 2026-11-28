@@ -1,6 +1,7 @@
 {
   "after": {
     "js": "SMS: Order 42: Paid 600 by card\nSMS: Order 42: Paid 600 from wallet",
-    "cs": "SMS: Order 42: Paid 600 by card\nSMS: Order 42: Paid 600 from wallet"
+    "cs": "SMS: Order 42: Paid 600 by card\nSMS: Order 42: Paid 600 from wallet",
+    "py": "SMS: Order 42: Paid 600 by card\nSMS: Order 42: Paid 600 from wallet"
   }
 }
